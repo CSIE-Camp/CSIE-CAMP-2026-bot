@@ -1,0 +1,25 @@
+# 環境與機密（不要提交）
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# 編輯器與 OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 紀錄與暫存
+*.log
+.cache/
