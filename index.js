@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { Client, GatewayIntentBits, Collection } = require('discord.js');
+const { Client, GatewayIntentBits, Collection, ActivityType } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -7,8 +7,6 @@ const path = require('path');
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent,
   ],
 });
 
@@ -40,7 +38,7 @@ client.once('ready', () => {
   
   // Set bot status
   client.user.setPresence({
-    activities: [{ name: 'CSIE CAMP 2026', type: 'WATCHING' }],
+    activities: [{ name: 'CSIE CAMP 2026', type: ActivityType.Watching }],
     status: 'online',
   });
 });

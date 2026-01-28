@@ -3,10 +3,27 @@ const { REST, Routes } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 
+// Validate environment variables
+if (!process.env.DISCORD_TOKEN) {
+  console.error('❌ Error: DISCORD_TOKEN is not defined in .env file');
+  process.exit(1);
+}
+
+if (!process.env.CLIENT_ID) {
+  console.error('❌ Error: CLIENT_ID is not defined in .env file');
+  process.exit(1);
+}
+
 const commands = [];
 
 // Load all command files
 const commandsPath = path.join(__dirname, 'commands');
+
+if (!fs.existsSync(commandsPath)) {
+  console.error('❌ Error: commands directory not found');
+  process.exit(1);
+}
+
 const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
 for (const file of commandFiles) {

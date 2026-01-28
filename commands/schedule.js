@@ -46,7 +46,7 @@ module.exports = {
         .setTimestamp()
         .setFooter({ text: 'CSIE CAMP 2026 Bot' });
       
-      config.schedule.forEach((day, index) => {
+      config.schedule.forEach(day => {
         const eventList = day.events.map(e => `• ${e.time} - ${e.activity}`).join('\n');
         embed.addFields({
           name: `${day.day}`,
