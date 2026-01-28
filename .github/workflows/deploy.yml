@@ -1,0 +1,39 @@
+name: Deploy Discord Bot
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to server directory
+        run: |
+          DEPLOY_PATH="/home/CBC/CSIE-CAMP-2026-bot"
+          mkdir -p "$DEPLOY_PATH"
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.env' \
+            --exclude 'node_modules' \
+            --exclude '__pycache__' \
+            --exclude 'venv' \
+            "$GITHUB_WORKSPACE/" "$DEPLOY_PATH/"
+
+      - name: Install dependencies
+        run: |
+          cd /home/CBC/CSIE-CAMP-2026-bot
+          [ -f requirements.txt ] && pip3 install -r requirements.txt --quiet || true
+          [ -f package.json ] && npm ci || true
+
+      - name: Restart bot
+        run: |
+          SERVICE_NAME="csie-camp-bot"
+          if systemctl list-units --type=service --all 2>/dev/null | grep -q "$SERVICE_NAME"; then
+            sudo systemctl restart "$SERVICE_NAME"
+          else
+            echo "Service $SERVICE_NAME not found, skip restart."
+          fi
