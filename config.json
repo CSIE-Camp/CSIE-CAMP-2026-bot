@@ -1,0 +1,30 @@
+{
+  "campInfo": {
+    "name": "CSIE CAMP 2026",
+    "description": "Computer Science and Information Engineering Camp",
+    "dates": "TBD",
+    "location": "TBD"
+  },
+  "schedule": [
+    {
+      "day": "Day 1",
+      "events": [
+        { "time": "09:00", "activity": "Opening Ceremony" },
+        { "time": "10:00", "activity": "Introduction to Programming" },
+        { "time": "12:00", "activity": "Lunch Break" },
+        { "time": "13:30", "activity": "Hands-on Workshop" },
+        { "time": "17:00", "activity": "Day 1 Wrap-up" }
+      ]
+    },
+    {
+      "day": "Day 2",
+      "events": [
+        { "time": "09:00", "activity": "Advanced Topics" },
+        { "time": "12:00", "activity": "Lunch Break" },
+        { "time": "13:30", "activity": "Group Projects" },
+        { "time": "16:00", "activity": "Presentations" },
+        { "time": "17:30", "activity": "Closing Ceremony" }
+      ]
+    }
+  ]
+}
